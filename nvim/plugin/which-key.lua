@@ -47,13 +47,13 @@ require("which-key").setup({
     { "k", "gk", mode = "nx", silent = true, remap = false, hidden = true },
     { "j", "gj", mode = "nx", silent = true, remap = false, hidden = true },
 
-    -- { "J", ":m '>+1<CR>gv=gv", mode = "x", silent = true, desc = "Move selection up" },
-    -- { "K", ":m '<-2<CR>gv=gv", mode = "x", silent = true, desc = "Move selection down" },
+    -- { "J", ":m '>+1<CR>gv=gv", mode = "x", silent = true, desc = "Move selection up" }, { "K", ":m '<-2<CR>gv=gv", mode = "x", silent = true, desc = "Move selection down" },
 
-    { "<C-q>", ":q<CR>", mode = "nx", silent = true, desc = "Close buffer" },
-    { "<D-s>", ":w<CR>", mode = "nx", silent = true, desc = "Write buffer" },
+    -- { "<C-q>", ":q<CR>", mode = "nx", silent = true, desc = "Close buffer" },
+    -- { "<D-s>", ":w<CR>", mode = "nx", silent = true, desc = "Write buffer" },
 
     { "p", '"_dP', mode = "x", silent = true, desc = "Paste over selection" },
+    { "p", "]p", mode = "n", silent = true, hidden = true },
     { "c", '"_c', mode = "x", silent = true, desc = "Change selection" },
     { "<D-c>", '"+y', mode = "x", silent = true, desc = "Copy to system clipboard" },
     { "<D-v>", '"+P', mode = "n", silent = true, desc = "Paste system clipboard" },
@@ -84,10 +84,26 @@ require("which-key").setup({
     { "<leader>p", '"+p', mode = "nx", silent = true, desc = "Paste system clipboard" },
     { "<leader>y", '"+y', mode = "x", silent = true, desc = "Copy to system clipboard" },
 
-    { "<C-L>", ":wincmd l<CR>", mode = "nx", silent = true, desc = "Focus left" },
-    { "<C-J>", ":wincmd j<CR>", mode = "nx", silent = true, desc = "Focus down" },
-    { "<C-K>", ":wincmd k<CR>", mode = "nx", silent = true, desc = "Focus up" },
-    { "<C-H>", ":wincmd h<CR>", mode = "nx", silent = true, desc = "Focus right" },
+    { "<C-L>", "<C-w>l", mode = "nx", silent = true, desc = "Focus left" },
+    { "<C-J>", "<C-w>j", mode = "nx", silent = true, desc = "Focus down" },
+    { "<C-K>", "<C-w>k", mode = "nx", silent = true, desc = "Focus up" },
+    { "<C-H>", "<C-w>h", mode = "nx", silent = true, desc = "Focus right" },
+    { "<C-L>", "<C-\\><C-n><C-w>l", mode = "t", silent = true, desc = "Focus left" },
+    { "<C-J>", "<C-\\><C-n><C-w>j", mode = "t", silent = true, desc = "Focus down" },
+    { "<C-K>", "<C-\\><C-n><C-w>k", mode = "t", silent = true, desc = "Focus up" },
+    { "<C-H>", "<C-\\><C-n><C-w>h", mode = "t", silent = true, desc = "Focus right" },
+
+    {
+      "zQ",
+      function()
+        local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+        vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+      end,
+      mode = "nx",
+      silent = true,
+      remap = false,
+      desc = "Remove multicursors",
+    },
 
     { "<leader>S", group = "Split" },
     { "<leader>Sv", "<C-w>v", silent = true, desc = "Split vertically" },
@@ -118,13 +134,13 @@ require("which-key").setup({
 
     { mode = { "n", "t" }, "<c-t>", desc = "Toggle terminal" },
 
-    {
-      "<leader>gs",
-      ":LspClangdSwitchSourceHeader<cr>",
-      mode = "n",
-      silent = true,
-      remap = false,
-      desc = "Go to header source",
-    },
+    -- {
+    --   "<leader>gs",
+    --   ":LspClangdSwitchSourceHeader<cr>",
+    --   mode = "n",
+    --   silent = true,
+    --   remap = false,
+    --   desc = "Go to header source",
+    -- },
   },
 })

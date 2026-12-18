@@ -24,8 +24,7 @@ require("mason-tool-installer").setup({
     "ruff",
     "lemminx",
     "texlab",
-    "ts_ls",
-    "denols",
+    "tsc",
     {
       "clangd",
       condition = function()
