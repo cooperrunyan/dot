@@ -62,7 +62,6 @@ export PATH="$CARGO_HOME/bin:$PATH"
 
 export QMK_HOME="$XDG_DATA_HOME/qmk_firmware"
 
-export TERMINFO="$XDG_DATA_HOME/terminfo"
 export TERMINFO_DIRS="$XDG_DATA_HOME/terminfo:/usr/share/terminfo"
 
 export PYTHON_HISTORY="$XDG_DATA_HOME/.python_history"
