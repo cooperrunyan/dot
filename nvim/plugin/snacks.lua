@@ -10,7 +10,10 @@ require("snacks").setup({
     ui_select = true,
     layout = { cycle = true },
     sources = {
+      files = { hidden = true },
+      grep = { hidden = true },
       explorer = {
+        hidden = true,
         layout = {
           hidden = { "input" },
         },
@@ -52,14 +55,13 @@ end
 --   { desc = "Toggle File Explorer", silent = true, noremap = true }
 -- )
 vim.keymap.set("n", "<leader>e", function()
-  local explorerWin = Snacks.picker.get({ source = "explorer" })[1]
-  if explorerWin == nil then
-    Snacks.picker.explorer()
-  elseif explorerWin:is_focused() then
-    Snacks.picker.explorer()
+  local explorer = Snacks.picker.get({ source = "explorer" })[1]
+  if explorer == nil then
+    Snacks.explorer.reveal()
+  elseif explorer:is_focused() then
+    explorer:close()
   else
-    Snacks.picker.explorer()
-    Snacks.picker.explorer()
+    explorer:focus()
   end
 end, opts("Reveal File Explorer"))
 vim.keymap.set("n", "<leader>E", function() require("snacks").explorer.open() end, opts("Toggle File Explorer"))

@@ -4,4 +4,7 @@ vim.pack.add({
 
 require("remote-sshfs").setup({
   ui = { picker = "snacks" },
+  mounts = {
+    base_dir = vim.fs.joinpath(vim.fn.stdpath("state"), "sshfs"),
+  },
 })

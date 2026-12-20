@@ -4,12 +4,13 @@ export EDITOR="nvim"
 export LESS="-F -R -d --mouse"
 export PAGER="less"
 
-if [[ $(uname) == "Darwin" ]]; then
-    export XDG_CACHE_HOME="$HOME/Library/Caches"
-else
-    export XDG_CACHE_HOME=${XDG_CACHE_HOME:-"$HOME/.cache"}
-fi
+# if [[ $(uname) == "Darwin" ]]; then
+#     export XDG_CACHE_HOME="$HOME/Library/Caches"
+# else
+#     export XDG_CACHE_HOME=${XDG_CACHE_HOME:-"$HOME/.cache"}
+# fi
 
+export XDG_CACHE_HOME=${XDG_CACHE_HOME:-"$HOME/.cache"}
 export XDG_DATA_HOME=${XDG_DATA_HOME:-"$HOME/.local/share"}
 export XDG_CONFIG_HOME=${XDG_CONFIG_HOME:-"$HOME/.config"}
 export XDG_STATE_HOME=${XDG_STATE_HOME:-"$HOME/.local/state"}
@@ -30,7 +31,7 @@ export PATH="$PATH:$ZDOTDIR/bin"
 export LANG="en_US.UTF-8"
 
 export CURL_HOME="$XDG_CONFIG_HOME/curl"
-export LESSHISTFILE="$XDG_CACHE_HOME/.lesshst"
+export LESSHISTFILE="$XDG_STATE_HOME/.lesshst"
 
 export GNUPGHOME="$XDG_CONFIG_HOME/gnupg"
 
@@ -47,7 +48,7 @@ export TAPLO_CONFIG="$XDG_CONFIG_HOME/taplo.toml"
 export NVM_DIR="$XDG_DATA_HOME/nvm"
 export NPM_CONFIG_USERCONFIG="$XDG_CONFIG_HOME/.npmrc"
 export NPM_CONFIG_CACHE="$XDG_CACHE_HOME/npm"
-export NODE_REPL_HISTORY="$XDG_CACHE_HOME/node/repl_history"
+export NODE_REPL_HISTORY="$XDG_STATE_HOME/.node_repl_history"
 export YARN_GLOBAL_FOLDER="$XDG_DATA_HOME/yarn"
 export YARN_CACHE_FOLDER="$XDG_CACHE_HOME/yarn"
 export YARN_ENABLE_GLOBAL_CACHE=true
@@ -60,6 +61,21 @@ export RUSTUP_HOME="$XDG_DATA_HOME/rustup"
 export PATH="$CARGO_HOME/bin:$PATH"
 
 export QMK_HOME="$XDG_DATA_HOME/qmk_firmware"
+
+export TERMINFO="$XDG_DATA_HOME/terminfo"
+export TERMINFO_DIRS="$XDG_DATA_HOME/terminfo:/usr/share/terminfo"
+
+export PYTHON_HISTORY="$XDG_DATA_HOME/.python_history"
+export PYTHONPYCACHEPREFIX"=$XDG_CACHE_HOME/python"
+
+export DOCKER_CONFIG="$XDG_CONFIG_HOME/docker"
+export FFMPEG_DATADIR="$XDG_CONFIG_HOME/ffmpeg"
+export GDBHISTFILE="$XDG_STATE_HOME/.gdb_history"
+export COPILOT_HOME="$XDG_CONFIG_HOME/copilot"
+export MYPY_CACHE_DIR="$XDG_CACHE_HOME/mypy"
+export SQLITE_HISTORY="$XDG_STATE_HOME/sqlite_history"
+export SSHFS_DIR="$XDG_STATE_HOME/.sshfs"
+export MPLCONFIGDIR="$XDG_STATE_HOME/matplotlib"
 
 export HOMEBREW_BUNDLE_FILE_GLOBAL="$XDG_CONFIG_HOME/Brewfile"
 export HOMEBREW_NO_ENV_HINTS=1
